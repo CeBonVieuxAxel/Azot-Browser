@@ -1,5 +1,8 @@
 # Azot Browser 1.1
 
+<img width="1600" height="672" alt="AZOT-1 1-BANNER" src="https://github.com/user-attachments/assets/0597e837-4e06-4b7b-a47e-5dfa0919ca5b" />
+
+
 Azot est un navigateur de bureau pour Windows développé par Axel LEFEBVRE. Il associe une interface personnalisable à des onglets Chromium isolés, avec navigation privée en mémoire, historique local, extensions et blocage de requêtes indésirables. Le graphe RAM suit les processus du navigateur. Le mode Hibernation extrême décharge les onglets inactifs et les recharge à la sélection.
 
 ## Démarrer depuis les sources
