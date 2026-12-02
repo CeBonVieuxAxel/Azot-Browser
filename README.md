@@ -33,7 +33,7 @@ Le logo source se trouve dans `assets/azot-orbital.png`. Après une modification
 
 ## Identité et signature
 
-La distribution contient `Azot.exe` avec le produit Azot, la société Axel LEFEBVRE et l’identifiant Windows `com.axellefebvre.azot`. En développement, `npm start` utilise le binaire générique `electron.exe`. Le Gestionnaire des tâches peut afficher son nom dans la vue Détails.
+La distribution contient `Azot.exe` avec le produit Azot, Axel LEFEBVRE et l’identifiant Windows `com.axellefebvre.azot`. En développement, `npm start` utilise le binaire générique `electron.exe`. Le Gestionnaire des tâches peut afficher son nom dans la vue Détails.
 
 La compilation sans certificat écrit les propriétés de version. Pour signer les exécutables et le désinstalleur avec Authenticode, définir `CSC_LINK` vers un fichier PFX et fournir `CSC_KEY_PASSWORD` dans l’environnement de compilation. Conserver les secrets dans le gestionnaire de secrets local ou CI. Le nom du certificat doit correspondre à Axel LEFEBVRE. La confiance affichée par Windows dépend de la chaîne du certificat ; un certificat auto-signé nécessite que la machine lui fasse confiance.
 
