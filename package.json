@@ -1,36 +1,74 @@
 {
-  "name": "azot-browser",
-  "version": "1.0.0-beta",
-  "description": "Azot — Navigateur web minimaliste, ultra-fluide, transparent et personnalisable.",
-  "main": "src/main/index.js",
-  "author": "Azot Contributors",
+  "name": "azot",
+  "version": "1.1.0",
+  "description": "Azot Browser v1.1",
+  "main": "main.js",
+  "author": "Axel LEFEBVRE",
   "license": "MIT",
   "scripts": {
-    "start": "node node_modules/electron/cli.js .",
-    "dev": "node node_modules/electron/cli.js . --enable-logging",
-    "icons": "powershell -ExecutionPolicy Bypass -File scripts/generate-icons.ps1",
-    "pack": "electron-builder --dir",
-    "dist": "electron-builder",
-    "dist:win": "electron-builder --win",
-    "dist:mac": "electron-builder --mac",
-    "dist:linux": "electron-builder --linux"
+    "start": "electron .",
+    "dist": "electron-builder --win --x64 --publish never",
+    "icons": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/generate-icons.ps1"
   },
-  "keywords": ["browser", "minimalist", "electron", "adblocker", "glassmorphism"],
+  "keywords": [
+    "browser",
+    "minimalist",
+    "electron",
+    "adblocker",
+    "glassmorphism"
+  ],
   "build": {
-    "appId": "com.azot.browser",
+    "appId": "com.axellefebvre.azot",
     "productName": "Azot",
-    "copyright": "Copyright © 2026 Azot Contributors",
-    "directories": { "output": "release", "buildResources": "build" },
-    "files": ["src/**/*", "package.json", "azot logo.png"],
-    "extraResources": [{ "from": "azot logo.png", "to": "azot logo.png" }],
-    "asar": true,
-    "win": { "icon": "build/icon.ico", "target": ["nsis", "portable"] },
-    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "createStartMenuShortcut": true, "shortcutName": "Azot" },
-    "mac": { "icon": "build/icon.icns", "category": "public.app-category.productivity", "target": ["dmg", "zip"] },
-    "linux": { "icon": "build/icon.png", "category": "Network", "target": ["AppImage", "deb"] },
-    "publish": [{ "provider": "github", "releaseType": "prerelease" }]
+    "copyright": "Copyright © 2026 Axel LEFEBVRE",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "src/**/*",
+      "build/icon.ico"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico",
+      "requestedExecutionLevel": "asInvoker",
+      "signAndEditExecutable": true,
+      "signtoolOptions": {
+        "publisherName": "Axel LEFEBVRE"
+      }
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Azot",
+      "artifactName": "Azot-${version}-Setup.exe",
+      "include": "build/installer.nsh",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Azot-${version}-Portable.exe"
+    },
+    "afterSign": "scripts/finish-windows-metadata.cjs"
   },
-  "devDependencies": { "electron": "^33.2.0", "electron-builder": "^26.0.12" },
-  "dependencies": { "@ghostery/adblocker-electron": "^2.20.3", "cross-fetch": "^4.0.0" },
-  "allowScripts": { "electron@33.4.11": true }
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^26.0.12",
+    "resedit": "1.7.2"
+  },
+  "dependencies": {
+    "@ghostery/adblocker-electron": "^2.20.3",
+    "cross-fetch": "^4.0.0"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true
+  },
+  "productName": "Azot"
 }

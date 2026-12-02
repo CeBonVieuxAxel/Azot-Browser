@@ -1,6 +1,171 @@
-<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Azot</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="polish.css"><script defer src="polish.js"></script></head><body>
-<aside id="sidebar" class="sidebar"><div class="sidebar-top"><div class="brand"><img src="../../azot%20logo.png" alt="Azot"><strong>Azot</strong></div><div class="window-controls"><button id="close" data-tooltip="Fermer">×</button><button id="min" data-tooltip="Réduire">−</button><button id="max" data-tooltip="Agrandir">□</button></div><button class="icon pin" id="pin" data-tooltip="Escamoter"><svg><use href="#i-menu"/></svg></button></div><button class="omnibox-trigger" id="openPalette"><svg><use href="#i-search"/></svg><span class="label">Rechercher ou naviguer</span><kbd>⌘L</kbd></button><div class="tool-row"><button class="icon" id="back" data-tooltip="Précédent"><svg><use href="#i-back"/></svg></button><button class="icon" id="forward" data-tooltip="Suivant"><svg><use href="#i-forward"/></svg></button><button class="icon" id="reload" data-tooltip="Recharger"><svg><use href="#i-reload"/></svg></button><span class="tool-spacer"></span><button class="icon shield" id="shield" data-tooltip="Azot Shield"><svg><use href="#i-shield"/></svg><small id="blocked">0</small></button><button class="icon" id="guard" data-tooltip="Azot Guard"><svg><use href="#i-guard"/></svg></button></div><div class="tab-section"><div class="tabs" id="tabs"><i id="activePill"></i></div><button class="new-tab" id="newTab"><span>+</span><b>Nouvel onglet</b><kbd>⌘T</kbd></button></div><div class="bottom-tools"><button class="icon" id="history" data-tooltip="Historique"><svg><use href="#i-history"/></svg></button><button class="icon" id="extensions" data-tooltip="Extensions"><svg><use href="#i-extension"/></svg></button><button class="icon" id="themes" data-tooltip="Thèmes"><svg><use href="#i-theme"/></svg></button><button class="icon" id="settings" data-tooltip="Paramètres"><svg><use href="#i-settings"/></svg></button></div></aside>
-<svg class="defs"><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol><symbol id="i-forward" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol><symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0 2 5M20 4v7h-7"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6zM9 12l2 2 4-4"/></symbol><symbol id="i-guard" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6zM12 8v4M12 16h.01"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></symbol><symbol id="i-extension" viewBox="0 0 24 24"><path d="M19 13h-3v3a3 3 0 1 1-6 0v-3H7v-3a3 3 0 1 0 0-6h3V2h6v2h3a3 3 0 1 1 0 6z"/></symbol><symbol id="i-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h2a4 4 0 0 0 4-4 6 6 0 0 0-6-6ZM7.5 10h.01M9 6.5h.01M15.5 7.5h.01"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12h2M3 12h2M12 3v2M12 19v2M17 7l2-2M5 19l2-2M17 17l2 2M5 5l2 2"/></symbol></svg>
-<div id="progress" class="progress"></div><div id="scrim" class="scrim"></div><section id="palette" class="palette"><form id="omniboxForm"><svg><use href="#i-search"/></svg><input id="omnibox" autocomplete="off" spellcheck="false" placeholder="Rechercher, URL ou commande…"><kbd>Entrée</kbd></form><div class="palette-hint">« historique », « paramètres » ou « extensions » · Échap pour fermer</div></section>
-<aside id="studio" class="panel"><div class="panel-head"><h2>Theme Studio</h2><button class="icon closePanel">×</button></div><label>Preset <select id="preset"></select></label><label>Fond <input type="color" data-key="bg"></label><label>Accent <input type="color" data-key="accent"></label><label>Texte <input type="color" data-key="text"></label><label>Opacité <input type="range" min="0.35" max="0.95" step=".05" data-key="opacity"></label><label>Flou <input type="range" min="0" max="32" data-key="blur"></label><label>Arrondis <input type="range" min="4" max="20" data-key="radius"></label><div class="panel-actions"><button id="saveTheme">Sauvegarder</button><button id="exportTheme">Exporter</button><label class="button">Importer<input id="importTheme" type="file" hidden></label></div></aside>
-<aside id="historyPanel" class="panel wide"><div class="panel-head"><h2>Historique</h2><button class="icon closePanel">×</button></div><input id="historySearch" class="panel-search" placeholder="Rechercher dans l’historique"><div id="historyList"></div><button id="clearHistory" class="danger">Effacer l’historique</button></aside><aside id="settingsPanel" class="panel wide"><div class="panel-head"><h2>Paramètres</h2><button class="icon closePanel">×</button></div><div id="settingsForm"></div></aside><aside id="extensionPanel" class="panel wide"><div class="panel-head"><h2>Extensions</h2><button class="icon closePanel">×</button></div><div id="extensionList"></div><button id="addExtension">Charger une extension décompressée</button></aside><script src="renderer.js"></script></body></html>
+<!doctype html>
+<html lang="fr" data-theme="obsidian"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Azot</title><link rel="stylesheet" href="utilities.css"><link rel="stylesheet" href="prototype.css"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; object-src 'none'"><link rel="stylesheet" href="host-fixes.css"><link rel="stylesheet" href="azot-panels.css"><link rel="stylesheet" href="chrome.css"></head><body><div id="app-shell" class="layout-vertical">
+    <aside id="nav-chrome">
+      <div id="window-buttons"><button id="min" title="Réduire" aria-label="Réduire" class="azot-btn w-7 h-7 flex items-center justify-center"><svg class="glyph " aria-hidden="true" viewBox="0 0 448 512"><path fill="currentColor" d="M432 256c0 17.7-14.3 32-32 32L48 288c-17.7 0-32-14.3-32-32s14.3-32 32-32l352 0c17.7 0 32 14.3 32 32z"/></svg></button><button id="max" title="Agrandir" aria-label="Agrandir" class="azot-btn w-7 h-7 flex items-center justify-center"><svg class="glyph " aria-hidden="true" viewBox="0 0 448 512"><path fill="currentColor" d="M0 96C0 60.7 28.7 32 64 32H384c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96z"/></svg></button><button id="close" title="Fermer Azot" aria-label="Fermer Azot" class="azot-btn w-7 h-7 flex items-center justify-center"><svg class="glyph " aria-hidden="true" viewBox="0 0 384 512"><path fill="currentColor" d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z"/></svg></button></div><div id="nav-top-cluster" class="flex flex-col gap-2.5">
+        <div class="drag-zone flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 cursor-pointer group" id="brandHome">
+            <svg class="transition-transform duration-300 group-hover:rotate-45" width="22" height="22" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2.5"/>
+              <line x1="11.5" y1="21.5" x2="24.5" y2="14.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="11.5" cy="21.5" r="3.4" fill="currentColor"/>
+              <circle cx="24.5" cy="14.5" r="3.4" fill="currentColor"/>
+            </svg>
+            <span class="font-display font-bold text-sm tracking-wider">Azot</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button id="pin" title="Épingler la barre" aria-label="Épingler la barre" class="azot-btn w-7 h-7 flex items-center justify-center"><svg class="glyph " aria-hidden="true" viewBox="0 0 384 512"><path fill="currentColor" d="M32 32C32 14.3 46.3 0 64 0H320c17.7 0 32 14.3 32 32s-14.3 32-32 32H290.5l11.4 148.2c36.7 19.9 65.7 53.2 79.5 94.7l1 3c3.3 9.8 1.6 20.5-4.4 28.8s-15.7 13.3-26 13.3H32c-10.3 0-19.9-4.9-26-13.3s-7.7-19.1-4.4-28.8l1-3c13.8-41.5 42.8-74.8 79.5-94.7L93.5 64H64C46.3 64 32 49.7 32 32zM160 384h64v96c0 17.7-14.3 32-32 32s-32-14.3-32-32V384z"/></svg></button><button id="replaySplash" class="azot-btn w-7 h-7 flex items-center justify-center" title="Splash">
+              <svg class="glyph text-[10px]" aria-hidden="true" viewBox="0 0 384 512"><path fill="currentColor" d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg>
+            </button>
+            <button id="layoutToggle" class="azot-btn w-7 h-7 flex items-center justify-center" title="Disposition">
+              <svg id="layout-icon" class="glyph text-xs transition-transform duration-300" aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor" d="M0 96C0 60.7 28.7 32 64 32H448c35.3 0 64 28.7 64 64V416c0 35.3-28.7 64-64 64H64c-35.3 0-64-28.7-64-64V96zm64 64V416H224V160H64zm384 0H288V416H448V160z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 bg-[var(--bg-surface)] border border-[var(--border)] focus-within:border-[var(--border-strong)] rounded-xl px-2.5 py-1.5">
+          <svg class="glyph text-[11px] text-[var(--ink-muted)]" aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+          <small id="private-address" hidden>Privé</small><input id="omnibox-input" autocomplete="off" type="text" placeholder="URL / Recherche"  class="bg-transparent border-none outline-none text-xs text-[var(--ink)] placeholder-[var(--ink-muted)] w-full min-w-[100px]" />
+        </div>
+
+        <div class="flex items-center justify-between gap-1">
+          <div class="flex items-center gap-1">
+            <button id="back" data-sound="back" title="Précédent" aria-label="Précédent" class="azot-btn w-7 h-7 flex items-center justify-center text-xs"><svg class="glyph " aria-hidden="true" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></button>
+            <button id="forward" data-sound="forward" title="Suivant" aria-label="Suivant" class="azot-btn w-7 h-7 flex items-center justify-center"><svg class="glyph " aria-hidden="true" viewBox="0 0 320 512"><path fill="currentColor" d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></button><button id="reload" data-sound="reload" title="Recharger" aria-label="Recharger" class="azot-btn w-7 h-7 flex items-center justify-center text-xs"><svg class="glyph " aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor" d="M463.5 224H472c13.3 0 24-10.7 24-24V72c0-9.7-5.8-18.5-14.8-22.2s-19.3-1.7-26.2 5.2L413.4 96.6c-87.6-86.5-228.7-86.2-315.8 1c-87.5 87.5-87.5 229.3 0 316.8s229.3 87.5 316.8 0c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0c-62.5 62.5-163.8 62.5-226.3 0s-62.5-163.8 0-226.3c62.2-62.2 162.7-62.5 225.3-1L327 183c-6.9 6.9-8.9 17.2-5.2 26.2s12.5 14.8 22.2 14.8H463.5z"/></svg></button>
+            <button id="home" title="Accueil" aria-label="Accueil" class="azot-btn w-7 h-7 flex items-center justify-center text-xs"><svg class="glyph " aria-hidden="true" viewBox="0 0 576 512"><path fill="currentColor" d="M575.8 255.5c0 18-15 32.1-32 32.1h-32l.7 160.2c0 2.7-.2 5.4-.5 8.1V472c0 22.1-17.9 40-40 40H456c-1.1 0-2.2 0-3.3-.1c-1.4 .1-2.8 .1-4.2 .1H416 392c-22.1 0-40-17.9-40-40V448 384c0-17.7-14.3-32-32-32H256c-17.7 0-32 14.3-32 32v64 24c0 22.1-17.9 40-40 40H160 128.1c-1.5 0-3-.1-4.5-.2c-1.2 .1-2.4 .2-3.6 .2H104c-22.1 0-40-17.9-40-40V360c0-.9 0-1.9 .1-2.8V287.6H32c-18 0-32-14-32-32.1c0-9 3-17 10-24L266.4 8c7-7 15-8 22-8s15 2 21 7L564.8 231.5c8 7 12 15 11 24z"/></svg></button>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="shield" title="Azot Shield" aria-label="Azot Shield" class="azot-btn px-2 py-1 flex items-center gap-1.5 font-mono-code text-[11px]">
+              <svg class="glyph text-[var(--badge-ok)]" aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor" d="M256 0c4.6 0 9.2 1 13.4 2.9L457.7 82.8c22 9.3 38.4 31 38.3 57.2c-.5 99.2-41.3 280.7-213.6 363.2c-16.7 8-36.1 8-52.8 0C57.3 420.7 16.5 239.2 16 140c-.1-26.2 16.3-47.9 38.3-57.2L242.7 2.9C246.8 1 251.4 0 256 0zm0 66.8V444.8C394 378 431.1 230.1 432 141.4L256 66.8l0 0z"/></svg>
+              <span id="blocked">0</span>
+            </button>
+            <button id="guard" data-sound="guard" title="Azot Guard" aria-label="Azot Guard" class="azot-btn w-7 h-7 flex items-center justify-center text-xs">
+              <svg id="offline-icon" class="glyph text-[var(--badge-ok)]" aria-hidden="true" viewBox="0 0 640 512"><path fill="currentColor" d="M54.2 202.9C123.2 136.7 216.8 96 320 96s196.8 40.7 265.8 106.9c12.8 12.2 33 11.8 45.2-.9s11.8-33-.9-45.2C549.7 79.5 440.4 32 320 32S90.3 79.5 9.8 156.7C-2.9 169-3.3 189.2 8.9 202s32.5 13.2 45.2 .9zM320 256c56.8 0 108.6 21.1 148.2 56c13.3 11.7 33.5 10.4 45.2-2.8s10.4-33.5-2.8-45.2C459.8 219.2 393 192 320 192s-139.8 27.2-190.5 72c-13.3 11.7-14.5 31.9-2.8 45.2s31.9 14.5 45.2 2.8c39.5-34.9 91.3-56 148.2-56zm64 160a64 64 0 1 0 -128 0 64 64 0 1 0 128 0z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="tabs-container" class="flex flex-col gap-1 max-h-[330px] overflow-y-auto pr-0.5">
+          <div id="tab-slide-pill"></div>
+        </div>
+
+        <div class="tab-actions">
+          <button type="button" id="newTab" data-sound="newtab" class="azot-btn"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Onglet</button>
+          <button type="button" id="privateTab" class="azot-btn" title="Navigation privée (Ctrl+Shift+N)" aria-label="Navigation privée"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 13 2-7m18 7-2-7M9 13q3-3 6 0"/><circle cx="5.5" cy="14" r="3.5"/><circle cx="18.5" cy="14" r="3.5"/></svg>Privé</button>
+        </div>
+      </div>
+
+      <!-- Pied : Graphe RAM + Outils -->
+      <div id="nav-bottom-cluster" class="flex flex-col gap-2 pt-2 border-t border-[var(--border)]">
+        <button id="purge" title="Suspendre les onglets inactifs" aria-label="Suspendre les onglets inactifs" class="relative overflow-hidden w-full azot-btn px-2.5 py-2 flex flex-col gap-1.5 font-mono-code text-[11px]">
+          <div id="ram-sweep" class="hidden absolute inset-y-0 w-1/2 bg-[var(--accent)] opacity-20 ram-sweep-bar"></div>
+          <div class="w-full flex items-center justify-between relative z-10">
+            <span class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-[var(--badge-ok)] animate-pulse"></span>
+              <span><strong id="ram-value">—</strong> Mo</span>
+            </span>
+            <span class="text-[10px] text-[var(--badge-ok)] font-bold"><span id="sleep-count"></span></span>
+          </div>
+          <canvas id="ram-chart" width="200" height="32" class="w-full h-8 relative z-10 block"></canvas>
+        </button>
+
+        <button id="hibernate" type="button" class="azot-btn" aria-pressed="false" title="Hibernation extrême">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4m10 14-1-4 4-1M4 14l4 1-1 4M17 5l-1 4 4 1"/></svg>
+          <span>Hibernation extrême</span><small hidden>Actif</small>
+        </button>
+        <div class="flex items-center justify-between gap-1">
+          <button id="host" data-sound="host" class="azot-btn flex-1 h-8 flex items-center justify-center text-xs gap-1.5">
+            <svg class="glyph " aria-hidden="true" viewBox="0 0 576 512"><path fill="currentColor" d="M80.3 44C69.8 69.9 64 98.2 64 128s5.8 58.1 16.3 84c6.6 16.4-1.3 35-17.7 41.7s-35-1.3-41.7-17.7C7.4 202.6 0 166.1 0 128S7.4 53.4 20.9 20C27.6 3.6 46.2-4.3 62.6 2.3S86.9 27.6 80.3 44zM555.1 20C568.6 53.4 576 89.9 576 128s-7.4 74.6-20.9 108c-6.6 16.4-25.3 24.3-41.7 17.7S489.1 228.4 495.7 212c10.5-25.9 16.3-54.2 16.3-84s-5.8-58.1-16.3-84C489.1 27.6 497 9 513.4 2.3s35 1.3 41.7 17.7zM352 128c0 23.7-12.9 44.4-32 55.4V480c0 17.7-14.3 32-32 32s-32-14.3-32-32V183.4c-19.1-11.1-32-31.7-32-55.4c0-35.3 28.7-64 64-64s64 28.7 64 64zM170.6 76.8C163.8 92.4 160 109.7 160 128s3.8 35.6 10.6 51.2c7.1 16.2-.3 35.1-16.5 42.1s-35.1-.3-42.1-16.5c-10.3-23.6-16-49.6-16-76.8s5.7-53.2 16-76.8c7.1-16.2 25.9-23.6 42.1-16.5s23.6 25.9 16.5 42.1zM464 51.2c10.3 23.6 16 49.6 16 76.8s-5.7 53.2-16 76.8c-7.1 16.2-25.9 23.6-42.1 16.5s-23.6-25.9-16.5-42.1c6.8-15.6 10.6-32.9 10.6-51.2s-3.8-35.6-10.6-51.2c-7.1-16.2 .3-35.1 16.5-42.1s35.1 .3 42.1 16.5z"/></svg>
+            <span class="font-mono-code text-[10px]">Host</span>
+          </button>
+          <button id="history" data-sound="history" title="Historique" aria-label="Historique" class="azot-btn w-8 h-8 flex items-center justify-center text-xs">
+            <svg class="glyph " aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor" d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg>
+          </button>
+          <button id="downloads" data-sound="downloads" title="Téléchargements" aria-label="Téléchargements" class="azot-btn w-8 h-8 flex items-center justify-center text-xs">
+            <svg class="glyph " aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor" d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg>
+          </button>
+          <button id="extensions" data-sound="extensions" title="Extensions" aria-label="Extensions" class="azot-btn w-8 h-8 flex items-center justify-center text-xs">
+            <svg class="glyph " aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor" d="M192 104.8c0-9.2-5.8-17.3-13.2-22.8C167.2 73.3 160 61.3 160 48c0-26.5 28.7-48 64-48s64 21.5 64 48c0 13.3-7.2 25.3-18.8 34c-7.4 5.5-13.2 13.6-13.2 22.8c0 12.8 10.4 23.2 23.2 23.2H336c26.5 0 48 21.5 48 48v56.8c0 12.8 10.4 23.2 23.2 23.2c9.2 0 17.3-5.8 22.8-13.2c8.7-11.6 20.7-18.8 34-18.8c26.5 0 48 28.7 48 64s-21.5 64-48 64c-13.3 0-25.3-7.2-34-18.8c-5.5-7.4-13.6-13.2-22.8-13.2c-12.8 0-23.2 10.4-23.2 23.2V464c0 26.5-21.5 48-48 48H279.2c-12.8 0-23.2-10.4-23.2-23.2c0-9.2 5.8-17.3 13.2-22.8c11.6-8.7 18.8-20.7 18.8-34c0-26.5-28.7-48-64-48s-64 21.5-64 48c0 13.3 7.2 25.3 18.8 34c7.4 5.5 13.2 13.6 13.2 22.8c0 12.8-10.4 23.2-23.2 23.2H48c-26.5 0-48-21.5-48-48V343.2C0 330.4 10.4 320 23.2 320c9.2 0 17.3 5.8 22.8 13.2C54.7 344.8 66.7 352 80 352c26.5 0 48-28.7 48-64s-21.5-64-48-64c-13.3 0-25.3 7.2-34 18.8C40.5 250.2 32.4 256 23.2 256C10.4 256 0 245.6 0 232.8V176c0-26.5 21.5-48 48-48H168.8c12.8 0 23.2-10.4 23.2-23.2z"/></svg>
+          </button>
+          <button id="settings" data-sound="settings" title="Paramètres" aria-label="Paramètres" class="azot-btn w-8 h-8 flex items-center justify-center text-xs">
+            <svg class="glyph " aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor" d="M495.9 166.6c3.2 8.7 .5 18.4-6.4 24.6l-43.3 39.4c1.1 8.3 1.7 16.8 1.7 25.4s-.6 17.1-1.7 25.4l43.3 39.4c6.9 6.2 9.6 15.9 6.4 24.6c-4.4 11.9-9.7 23.3-15.8 34.3l-4.7 8.1c-6.6 11-14 21.4-22.1 31.2c-5.9 7.2-15.7 9.6-24.5 6.8l-55.7-17.7c-13.4 10.3-28.2 18.9-44 25.4l-12.5 57.1c-2 9.1-9 16.3-18.2 17.8c-13.8 2.3-28 3.5-42.5 3.5s-28.7-1.2-42.5-3.5c-9.2-1.5-16.2-8.7-18.2-17.8l-12.5-57.1c-15.8-6.5-30.6-15.1-44-25.4L83.1 425.9c-8.8 2.8-18.6 .3-24.5-6.8c-8.1-9.8-15.5-20.2-22.1-31.2l-4.7-8.1c-6.1-11-11.4-22.4-15.8-34.3c-3.2-8.7-.5-18.4 6.4-24.6l43.3-39.4C64.6 273.1 64 264.6 64 256s.6-17.1 1.7-25.4L22.4 191.2c-6.9-6.2-9.6-15.9-6.4-24.6c4.4-11.9 9.7-23.3 15.8-34.3l4.7-8.1c6.6-11 14-21.4 22.1-31.2c5.9-7.2 15.7-9.6 24.5-6.8l55.7 17.7c13.4-10.3 28.2-18.9 44-25.4l12.5-57.1c2-9.1 9-16.3 18.2-17.8C227.3 1.2 241.5 0 256 0s28.7 1.2 42.5 3.5c9.2 1.5 16.2 8.7 18.2 17.8l12.5 57.1c15.8 6.5 30.6 15.1 44 25.4l55.7-17.7c8.8-2.8 18.6-.3 24.5 6.8c8.1 9.8 15.5 20.2 22.1 31.2l4.7 8.1c6.1 11 11.4 22.4 15.8 34.3zM256 336a80 80 0 1 0 0-160 80 80 0 1 0 0 160z"/></svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Viewport -->
+    <main id="viewport-frame">
+      <!-- 1. Accueil -->
+      <section id="view-home" class="view-pane active relative flex-col items-center justify-center p-6">
+        <canvas id="spiderweb-canvas" class="absolute inset-0 w-full h-full"></canvas>
+
+        <div class="absolute top-4 right-4 z-20">
+          <button id="ambient-svg-btn"  aria-label="Audio" class="azot-btn music-muted w-9 h-9 flex items-center justify-center">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M9 17.5V6.5L17 4.8V15.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="6.8" cy="17.5" r="2.2" stroke="currentColor" stroke-width="2"/>
+              <circle cx="14.8" cy="15.5" r="2.2" stroke="currentColor" stroke-width="2"/>
+              <path class="music-wave-1" d="M19.2 8.2C20.1 9.3 20.1 11.2 19.2 12.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path class="music-wave-2" d="M21.4 6.2C23 8.2 23 12.3 21.4 14.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <line class="music-slash" x1="4" y1="4" x2="20" y2="20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="relative z-10 w-full max-w-lg flex flex-col items-center gap-6 pointer-events-none">
+          <div class="flex flex-col items-center gap-2">
+            <svg width="46" height="46" viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="14" stroke="currentColor" stroke-width="2.2"/>
+              <line x1="11.5" y1="21.5" x2="24.5" y2="14.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="11.5" cy="21.5" r="3.4" fill="currentColor"/>
+              <circle cx="24.5" cy="14.5" r="3.4" fill="currentColor"/>
+            </svg>
+            <h1 class="font-display text-2xl font-bold tracking-[0.25em]">AZOT</h1>
+          </div>
+
+          <div class="w-full azot-card px-4 py-3 flex items-center gap-3 shadow-xl pointer-events-auto">
+            <svg class="glyph text-sm text-[var(--ink-muted)]" aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor" d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z"/></svg>
+            <input id="home-search-input" type="text" placeholder="Rechercher..."  class="bg-transparent border-none outline-none text-sm text-[var(--ink)] placeholder-[var(--ink-muted)] w-full" />
+            <span id="active-engine-badge" class="font-mono-code text-[10px] px-2 py-0.5 rounded bg-[var(--bg-shell)] border border-[var(--border)] text-[var(--ink-muted)]">DuckDuckGo</span>
+          </div>
+
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 w-full pointer-events-auto">
+            <button data-open="host" class="azot-card p-3 flex flex-col items-center gap-1.5 cursor-pointer">
+              <svg class="glyph text-sm" aria-hidden="true" viewBox="0 0 576 512"><path fill="currentColor" d="M80.3 44C69.8 69.9 64 98.2 64 128s5.8 58.1 16.3 84c6.6 16.4-1.3 35-17.7 41.7s-35-1.3-41.7-17.7C7.4 202.6 0 166.1 0 128S7.4 53.4 20.9 20C27.6 3.6 46.2-4.3 62.6 2.3S86.9 27.6 80.3 44zM555.1 20C568.6 53.4 576 89.9 576 128s-7.4 74.6-20.9 108c-6.6 16.4-25.3 24.3-41.7 17.7S489.1 228.4 495.7 212c10.5-25.9 16.3-54.2 16.3-84s-5.8-58.1-16.3-84C489.1 27.6 497 9 513.4 2.3s35 1.3 41.7 17.7zM352 128c0 23.7-12.9 44.4-32 55.4V480c0 17.7-14.3 32-32 32s-32-14.3-32-32V183.4c-19.1-11.1-32-31.7-32-55.4c0-35.3 28.7-64 64-64s64 28.7 64 64zM170.6 76.8C163.8 92.4 160 109.7 160 128s3.8 35.6 10.6 51.2c7.1 16.2-.3 35.1-16.5 42.1s-35.1-.3-42.1-16.5c-10.3-23.6-16-49.6-16-76.8s5.7-53.2 16-76.8c7.1-16.2 25.9-23.6 42.1-16.5s23.6 25.9 16.5 42.1zM464 51.2c10.3 23.6 16 49.6 16 76.8s-5.7 53.2-16 76.8c-7.1 16.2-25.9 23.6-42.1 16.5s-23.6-25.9-16.5-42.1c6.8-15.6 10.6-32.9 10.6-51.2s-3.8-35.6-10.6-51.2c-7.1-16.2 .3-35.1 16.5-42.1s35.1 .3 42.1 16.5z"/></svg>
+              <span class="font-mono-code text-[11px] font-bold">Host</span>
+            </button>
+            <button data-open="extensions" class="azot-card p-3 flex flex-col items-center gap-1.5 cursor-pointer">
+              <svg class="glyph text-sm" aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor" d="M192 104.8c0-9.2-5.8-17.3-13.2-22.8C167.2 73.3 160 61.3 160 48c0-26.5 28.7-48 64-48s64 21.5 64 48c0 13.3-7.2 25.3-18.8 34c-7.4 5.5-13.2 13.6-13.2 22.8c0 12.8 10.4 23.2 23.2 23.2H336c26.5 0 48 21.5 48 48v56.8c0 12.8 10.4 23.2 23.2 23.2c9.2 0 17.3-5.8 22.8-13.2c8.7-11.6 20.7-18.8 34-18.8c26.5 0 48 28.7 48 64s-21.5 64-48 64c-13.3 0-25.3-7.2-34-18.8c-5.5-7.4-13.6-13.2-22.8-13.2c-12.8 0-23.2 10.4-23.2 23.2V464c0 26.5-21.5 48-48 48H279.2c-12.8 0-23.2-10.4-23.2-23.2c0-9.2 5.8-17.3 13.2-22.8c11.6-8.7 18.8-20.7 18.8-34c0-26.5-28.7-48-64-48s-64 21.5-64 48c0 13.3 7.2 25.3 18.8 34c7.4 5.5 13.2 13.6 13.2 22.8c0 12.8-10.4 23.2-23.2 23.2H48c-26.5 0-48-21.5-48-48V343.2C0 330.4 10.4 320 23.2 320c9.2 0 17.3 5.8 22.8 13.2C54.7 344.8 66.7 352 80 352c26.5 0 48-28.7 48-64s-21.5-64-48-64c-13.3 0-25.3 7.2-34 18.8C40.5 250.2 32.4 256 23.2 256C10.4 256 0 245.6 0 232.8V176c0-26.5 21.5-48 48-48H168.8c12.8 0 23.2-10.4 23.2-23.2z"/></svg>
+              <span class="font-mono-code text-[11px] font-bold">Extensions</span>
+            </button>
+            <button data-open="history" class="azot-card p-3 flex flex-col items-center gap-1.5 cursor-pointer">
+              <svg class="glyph text-sm" aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor" d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg>
+              <span class="font-mono-code text-[11px] font-bold">Historique</span>
+            </button>
+            <button data-open="downloads" class="azot-card p-3 flex flex-col items-center gap-1.5 cursor-pointer">
+              <svg class="glyph text-sm" aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor" d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V274.7l-73.4-73.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l128 128c12.5 12.5 32.8 12.5 45.3 0l128-128c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L288 274.7V32zM64 352c-35.3 0-64 28.7-64 64v32c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V416c0-35.3-28.7-64-64-64H346.5l-45.3 45.3c-25 25-65.5 25-90.5 0L165.5 352H64zm368 56a24 24 0 1 1 0 48 24 24 0 1 1 0-48z"/></svg>
+              <span class="font-mono-code text-[11px] font-bold">Fichiers</span>
+            </button>
+            
+            <button data-open="media" class="azot-card p-3 flex flex-col items-center gap-1.5 cursor-pointer">
+              <svg class="glyph text-sm" aria-hidden="true" viewBox="0 0 640 512"><path fill="currentColor" d="M533.6 32.5C598.5 85.2 640 165.8 640 256s-41.5 170.7-106.4 223.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C557.5 398.2 592 331.2 592 256s-34.5-142.2-88.7-186.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM473.1 107c43.2 35.2 70.9 88.9 70.9 149s-27.7 113.8-70.9 149c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C475.3 341.3 496 301.1 496 256s-20.7-85.3-53.2-111.8c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zm-60.5 74.5C434.1 199.1 448 225.9 448 256s-13.9 56.9-35.4 74.5c-10.3 8.4-25.4 6.8-33.8-3.5s-6.8-25.4 3.5-33.8C393.1 284.4 400 271 400 256s-6.9-28.4-17.7-37.3c-10.3-8.4-11.8-23.5-3.5-33.8s23.5-11.8 33.8-3.5zM301.1 34.8C312.6 40 320 51.4 320 64V448c0 12.6-7.4 24-18.9 29.2s-25 3.1-34.4-5.3L131.8 352H64c-35.3 0-64-28.7-64-64V224c0-35.3 28.7-64 64-64h67.8L266.7 40.1c9.4-8.4 22.9-10.4 34.4-5.3z"/></svg>
+              <span class="font-mono-code text-[11px] font-bold">Test Audio</span>
+            </button>
+            <button data-open="settings" class="azot-card p-3 flex flex-col items-center gap-1.5 cursor-pointer">
+              <svg class="glyph text-sm" aria-hidden="true" viewBox="0 0 512 512"><path fill="currentColor" d="M0 416c0 17.7 14.3 32 32 32l54.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 448c17.7 0 32-14.3 32-32s-14.3-32-32-32l-246.7 0c-12.3-28.3-40.5-48-73.3-48s-61 19.7-73.3 48L32 384c-17.7 0-32 14.3-32 32zm128 0a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zM320 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm32-80c-32.8 0-61 19.7-73.3 48L32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l246.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48l54.7 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-54.7 0c-12.3-28.3-40.5-48-73.3-48zM192 128a32 32 0 1 1 0-64 32 32 0 1 1 0 64zm73.3-64C253 35.7 224.8 16 192 16s-61 19.7-73.3 48L32 64C14.3 64 0 78.3 0 96s14.3 32 32 32l86.7 0c12.3 28.3 40.5 48 73.3 48s61-19.7 73.3-48L480 128c17.7 0 32-14.3 32-32s-14.3-32-32-32L265.3 64z"/></svg>
+              <span class="font-mono-code text-[11px] font-bold">Réglages</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+       <div id="scrim"></div><section id="page" aria-live="polite"></section></main></div><div id="edge"></div><svg class="defs" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-square" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol><symbol id="i-forward" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+    <symbol id="i-reload" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6zM9 12l2 2 4-4"/></symbol>
+    <symbol id="i-guard" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="2.5"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5M12 7v5l3 2"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></symbol>
+    <symbol id="i-extension" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12h2M3 12h2M12 3v2M12 19v2M17 7l2-2M5 19l2-2M17 17l2 2M5 5l2 2"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  </svg>
+  <script src="soundEngine.js"></script><script src="renderer.js"></script><script src="shield-launcher.js"></script><script src="v110.js"></script><script src="host-network-ui.js"></script><script src="host-online-state.js"></script><script src="azot-panels.js"></script><script src="home.js"></script><script src="chrome.js"></script></body></html>

@@ -1,64 +1,39 @@
-<p align="center">
-  <img src="azot%20logo.png" width="112" height="112" alt="Logo Azot">
-</p>
-<img width="2752" height="1536" alt="Azot" src="https://github.com/user-attachments/assets/46588d0e-6eb2-43b9-a099-e2eec40db489" />
-<h1 align="center">Azot</h1>
-<p align="center"><em>Le web, sans le bruit.</em></p>
-<p align="center">
-  <img src="https://img.shields.io/badge/version-v1.0.0--beta-111113?style=flat-square" alt="Version v1.0.0-beta">
-  <img src="https://img.shields.io/badge/Electron-33-47848F?style=flat-square&logo=electron" alt="Electron 33">
-  <img src="https://img.shields.io/badge/license-MIT-8A8A93?style=flat-square" alt="Licence MIT">
-</p>
-<p align="center">
-  <img src="azot%20logo.png" width="112" height="112" alt="Logo Azot">
-</p>
+# Azot Browser 1.1
 
-Azot est un navigateur desktop minimaliste : une interface qui s’efface, des animations qui répondent immédiatement et des protections natives sans télémétrie.
+Azot est un navigateur de bureau pour Windows développé par Axel LEFEBVRE. Il associe une interface personnalisable à des onglets Chromium isolés, avec navigation privée en mémoire, historique local, extensions et blocage de requêtes indésirables. Le graphe RAM suit les processus du navigateur. Le mode Hibernation extrême décharge les onglets inactifs et les recharge à la sélection.
 
-## Points forts
+## Démarrer depuis les sources
 
-- Sidebar verticale escamotable, onglets réordonnables et animations physiques optimisées pour 60/120 FPS.
-- Palette de commande avec `Ctrl/Cmd + L` et Nouvel Onglet vivant : logo cinétique et atomes 3D réactifs au curseur.
-- Theme Studio en temps réel, avec **Azot Noir** comme signature par défaut.
-- **Azot Shield**, bloqueur natif de publicités et trackers, et **Azot Guard**, protection anti-phishing et malware.
-- Fondamentaux prêts pour le quotidien : historique persistant, paramètres de confidentialité et gestionnaire d’extensions Chromium décompressées.
+Sur Windows x64, installer Node.js 22 LTS (22.12 ou ultérieur) avec npm. Ouvrir PowerShell dans le dossier contenant `package.json`.
 
-## Installation et compilation
-
-Téléchargez l’installeur correspondant à votre système depuis la page **Releases** : NSIS ou portable sous Windows, DMG sous macOS, AppImage ou DEB sous Linux.
-
-Pour compiler localement, Node.js 20+ et les outils propres à votre plateforme sont requis.
-
-```bash
-git clone <https://github.com/CeBonVieuxAxel/Azot-Browser>
-cd azot-browser
+```powershell
 npm install
 npm start
 ```
 
-```bash
-npm run pack       # validation d’un package non installable
-npm run dist       # installeur pour l’OS courant
-npm run dist:win   # Windows : NSIS + portable
-npm run dist:mac   # macOS : DMG + ZIP
-npm run dist:linux # Linux : AppImage + DEB
+Le premier téléchargement des dépendances nécessite un accès au registre npm et aux distributions Electron. Pour reproduire les versions du fichier de verrouillage, utiliser `npm ci`.
+
+## Compiler pour Windows
+
+```powershell
+npm run dist
 ```
 
-Les livrables sont générés dans `release/`. Les builds macOS doivent être effectués sur macOS pour une signature/notarisation de production.
+electron-builder prépare dans `dist/` les deux distributions x64. La première compilation télécharge également les outils NSIS depuis les distributions d’electron-builder.
 
-## Raccourcis
-
-| Raccourci | Action |
+| Fichier | Usage |
 | --- | --- |
-| `Ctrl/Cmd + L` | Ouvrir la palette de navigation |
-| `Ctrl/Cmd + T` | Nouvel onglet |
-| `Ctrl/Cmd + W` | Fermer l’onglet actif |
-| `Ctrl/Cmd + Shift + T` | Restaurer le dernier onglet fermé |
-| `Ctrl/Cmd + Tab` | Onglet suivant |
-| `Ctrl/Cmd + H` | Historique |
-| `Ctrl/Cmd + ,` | Paramètres |
-| `Ctrl/Cmd + Shift + E` | Extensions |
+| `Azot-1.1.0-Portable.exe` | Lancer Azot sans installation. Le profil de navigation utilise le dossier de données de l’utilisateur. |
+| `Azot-1.1.0-Setup.exe` | Choisir le dossier d’installation. L’assistant crée les raccourcis Bureau et Démarrer et enregistre le désinstalleur dans les applications installées. |
 
-## Contribution et licence
+Le logo source se trouve dans `assets/azot-orbital.png`. Après une modification de ce logo, exécuter `npm run icons` sous Windows pour régénérer `build/icon.ico`. Les fenêtres et les ressources Windows utilisent cette icône.
 
-Consultez [CONTRIBUTING.md](CONTRIBUTING.md) pour démarrer. Azot est distribué sous [licence MIT](LICENSE).
+## Identité et signature
+
+La distribution contient `Azot.exe` avec le produit Azot, la société Axel LEFEBVRE et l’identifiant Windows `com.axellefebvre.azot`. En développement, `npm start` utilise le binaire générique `electron.exe`. Le Gestionnaire des tâches peut afficher son nom dans la vue Détails.
+
+La compilation sans certificat écrit les propriétés de version. Pour signer les exécutables et le désinstalleur avec Authenticode, définir `CSC_LINK` vers un fichier PFX et fournir `CSC_KEY_PASSWORD` dans l’environnement de compilation. Conserver les secrets dans le gestionnaire de secrets local ou CI. Le nom du certificat doit correspondre à Axel LEFEBVRE. La confiance affichée par Windows dépend de la chaîne du certificat ; un certificat auto-signé nécessite que la machine lui fasse confiance.
+
+## Licence
+
+Le code est distribué sous licence MIT. Les polices et icônes de l’interface conservent leurs notices dans `src/renderer/`.
