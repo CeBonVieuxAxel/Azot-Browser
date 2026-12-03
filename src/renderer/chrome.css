@@ -33,9 +33,17 @@ button:focus-visible,input:focus-visible,.tab-item:focus-visible {outline:2px so
 .layout-horizontal #purge {width:min(270px,32vw);flex-direction:row;align-items:center}
 .layout-horizontal #ram-chart {width:50%;height:24px}
 .layout-horizontal #tabs-container {max-height:42px}
-.layout-horizontal #nav-top-cluster>div {flex-shrink:0}
-.layout-horizontal #nav-top-cluster>#tabs-container {flex-shrink:1}
-.layout-horizontal #nav-top-cluster input {width:clamp(100px,14vw,220px)}
+.layout-horizontal #nav-top-cluster,.layout-horizontal #nav-top-cluster>div {min-width:0}
+.layout-horizontal #nav-top-cluster>.drag-zone {flex:0 1 auto;min-width:150px}
+.layout-horizontal #nav-top-cluster>#address-bar {flex:1 1 clamp(150px,22vw,320px);min-width:120px}
+.layout-horizontal #nav-top-cluster>#address-bar {flex:0 1 280px;max-width:300px;min-width:180px}
+.layout-horizontal #nav-top-cluster>#workspace-select {flex:0 1 120px;min-width:86px}
+.layout-horizontal #nav-top-cluster>#tabs-container {flex:1 1 0;min-width:0;flex-shrink:1}
+.layout-horizontal #nav-top-cluster>.tab-actions {flex:0 0 154px;min-width:0}
+.layout-horizontal #nav-top-cluster input {width:100%;min-width:0}
+#nav-controls {gap:4px;min-width:0;flex-wrap:wrap}
+#nav-controls>div {gap:4px;min-width:0}
+.layout-vertical #nav-controls #shield {padding-left:6px;padding-right:6px}
 #app-shell.right {flex-direction:row-reverse}
 .layout-vertical.auto.folded #nav-chrome {margin-left:-240px;transform:translateX(-8px);pointer-events:none}
 .layout-vertical.auto.folded.right #nav-chrome {margin-left:0;margin-right:-240px;transform:translateX(8px)}

@@ -1,0 +1,12 @@
+input:focus, input:focus-visible,
+textarea:focus, textarea:focus-visible,
+select:focus, select:focus-visible,
+button:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+:is(div,label):has(> :is(#home-search-input,#omnibox-input)):focus-within,
+label:has(> :is(input,textarea,select)):focus-within,
+button:focus-visible {
+  border-color: var(--border-strong,var(--accent));
+}

@@ -1,39 +1,60 @@
-# Azot Browser 1.1
+# Azot Browser v1.2.0
 
-Azot est un navigateur de bureau pour Windows développé par Axel LEFEBVRE. Il associe une interface personnalisable à des onglets Chromium isolés, avec navigation privée en mémoire, historique local, extensions et blocage de requêtes indésirables. Le graphe RAM suit les processus du navigateur. Le mode Hibernation extrême décharge les onglets inactifs et les recharge à la sélection.
+Azot est un navigateur web minimaliste créé par **Axel LEFEBVRE**. Il utilise des onglets Chromium isolés, une navigation privée en mémoire et une interface sobre pensée pour limiter la consommation de ressources.
+
+## Fonctionnalités
+
+- Onglets Chromium isolés, navigation privée en mémoire, historique local et prise en charge des extensions.
+- Blocage natif des requêtes publicitaires et de suivi indésirables.
+- Graphe RAM, veille des onglets et mode Hibernation extrême.
+- Espaces de travail, vue scindée et palette de commandes `Ctrl+K`.
+- Studio de thèmes avec presets JSON personnalisables.
+- Azot Vault : coffre-fort local chiffré avec déverrouillage Windows Hello.
 
 ## Démarrer depuis les sources
 
-Sur Windows x64, installer Node.js 22 LTS (22.12 ou ultérieur) avec npm. Ouvrir PowerShell dans le dossier contenant `package.json`.
+Prérequis : **Node.js 22 LTS (22.12 ou ultérieur)**.
 
 ```powershell
 npm install
 npm start
 ```
 
-Le premier téléchargement des dépendances nécessite un accès au registre npm et aux distributions Electron. Pour reproduire les versions du fichier de verrouillage, utiliser `npm ci`.
+Pour une installation reproductible avec le fichier de verrouillage :
+
+```powershell
+npm ci
+npm start
+```
 
 ## Compiler pour Windows
+
+La commande suivante génère les deux exécutables dans `dist/` :
 
 ```powershell
 npm run dist
 ```
 
-electron-builder prépare dans `dist/` les deux distributions x64. La première compilation télécharge également les outils NSIS depuis les distributions d’electron-builder.
+Fichiers produits :
 
-| Fichier | Usage |
-| --- | --- |
-| `Azot-1.1.0-Portable.exe` | Lancer Azot sans installation. Le profil de navigation utilise le dossier de données de l’utilisateur. |
-| `Azot-1.1.0-Setup.exe` | Choisir le dossier d’installation. L’assistant crée les raccourcis Bureau et Démarrer et enregistre le désinstalleur dans les applications installées. |
+- `dist/Azot-1.2.0-Portable.exe`
+- `dist/Azot-1.2.0-Setup.exe`
 
-Le logo source se trouve dans `assets/azot-orbital.png`. Après une modification de ce logo, exécuter `npm run icons` sous Windows pour régénérer `build/icon.ico`. Les fenêtres et les ressources Windows utilisent cette icône.
+Pour régénérer les icônes Windows depuis l’illustration source :
+
+```powershell
+npm run icons
+```
+
+La source `assets/azot-orbital.png` est convertie en `build/icon.ico`.
 
 ## Identité et signature
 
-La distribution contient `Azot.exe` avec le produit Azot, la société Axel LEFEBVRE et l’identifiant Windows `com.axellefebvre.azot`. En développement, `npm start` utilise le binaire générique `electron.exe`. Le Gestionnaire des tâches peut afficher son nom dans la vue Détails.
-
-La compilation sans certificat écrit les propriétés de version. Pour signer les exécutables et le désinstalleur avec Authenticode, définir `CSC_LINK` vers un fichier PFX et fournir `CSC_KEY_PASSWORD` dans l’environnement de compilation. Conserver les secrets dans le gestionnaire de secrets local ou CI. Le nom du certificat doit correspondre à Axel LEFEBVRE. La confiance affichée par Windows dépend de la chaîne du certificat ; un certificat auto-signé nécessite que la machine lui fasse confiance.
+- Exécutable : `Azot.exe`
+- Éditeur : `Axel LEFEBVRE`
+- Identifiant Windows : `com.axellefebvre.azot`
+- Signature electron-builder : variables `CSC_LINK` et `CSC_KEY_PASSWORD`
 
 ## Licence
 
-Le code est distribué sous licence MIT. Les polices et icônes de l’interface conservent leurs notices dans `src/renderer/`.
+Azot est distribué sous licence **MIT**. Les notices associées aux composants sont disponibles dans `src/renderer/`.

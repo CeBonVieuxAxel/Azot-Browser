@@ -43,9 +43,13 @@ function makeTab(id) {
     await row.animate([{opacity:1},{opacity:0,transform:'scale(.94)'}],{duration:120}).finished;
     api.tabs.close(id);
   };
-  row.ondragstart = event => event.dataTransfer.setData('text/plain',id);
+  row.ondragstart = event => {
+    event.dataTransfer.effectAllowed='move';
+    event.dataTransfer.setData('application/x-azot-tab',id);
+  };
+  row.ondragend = event=>api.tabs.detach(id,{x:event.screenX,y:event.screenY});
   row.ondragover = event => event.preventDefault();
-  row.ondrop = event => { event.preventDefault(); api.tabs.move(event.dataTransfer.getData('text/plain'),state.tabs.findIndex(t => t.id === id)); };
+  row.ondrop = event => { event.preventDefault(); api.tabs.move(event.dataTransfer.getData('application/x-azot-tab'),state.tabs.findIndex(t => t.id === id)); };
   row.animate([{opacity:0,transform:'scale(.94)'},{opacity:1,transform:'none'}],{duration:220,easing:'cubic-bezier(.22,1,.36,1)'});
   return row;
 }
@@ -91,6 +95,9 @@ function renderState(next) {
   $('#reload').classList.toggle('loading',Boolean(tab?.loading));
   $('#blocked').textContent = next.blocked;
   $('#shield').classList.toggle('off',!next.shieldEnabled);
+  const pipState=window.__azotPipState;
+  $('#pip').hidden=!(pipState?.available && pipState.tabId===next.activeTabId);
+  if(next.workspace) $('#workspace-select').value=next.workspace;
   refreshHome();
 }
 for (const key of ['back','forward','reload','home']) $('#'+key).onclick = () => { closePage(); api.navigate(key); };
